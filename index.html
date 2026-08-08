@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Helper Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Student Helper Toolkit</h1>
+    <button class="dark-toggle-btn" id="dark-mode-toggle">🌙 Dark Mode</button>
+</header>
+
+  <main>
+    <section class="hero">
+      <h2>Hello Students! 🎓</h2>
+      <p>Your all-in-one study companion. Use the tools below to calculate CGPA, take notes, and stay focused with a timer.</p>
+    </section>
+
+   <section class="tools">
+
+   <!-- Add this as a new tool-card in your index.html, inside the <section class="tools"> -->
+
+<div class="tool-card" id="gpa-calculator">
+  <h2>🎓 GPA/Credit Calculator</h2>
+  <p>Calculate your weighted GPA based on credits and grades.</p>
+  <div class="card-content">
+    
+    <!-- Grading System Selector -->
+    <div class="grading-system-selector">
+      <label>Grading System:</label>
+      <select id="grading-system" onchange="updateGradeOptions()">
+        <option value="10">10-Point Scale (Indian)</option>
+      </select>
+    </div>
+
+    <!-- Subject Entry Form -->
+    <div class="subject-entry-form">
+      <div class="form-row">
+        <input type="text" id="subject-name" placeholder="Subject Name" class="subject-input">
+        <input type="number" id="subject-credits" placeholder="Credits" min="1" max="10" class="credit-input">
+        <select id="subject-grade" class="grade-select">
+          <!-- Options populated by JS -->
+        </select>
+      </div>
+      <button onclick="addSubject()" class="add-subject-btn">+ Add Subject</button>
+    </div>
+
+    <!-- Subject List -->
+    <div id="subjects-container">
+      <table id="subjects-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Credits</th>
+            <th>Grade</th>
+            <th>Points</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="subjects-list">
+          <!-- Subjects added dynamically -->
+        </tbody>
+      </table>
+      <p id="no-subjects-msg" class="text-center">No subjects added yet. Add your first subject above!</p>
+    </div>
+
+    <!-- Results Section -->
+    <div id="gpa-results" class="gpa-results hidden">
+      <div class="result-card">
+        <span class="result-label">Total Credits</span>
+        <span class="result-value" id="total-credits">0</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">Total Grade Points</span>
+        <span class="result-value" id="total-points">0</span>
+      </div>
+      <div class="result-card primary">
+        <span class="result-label">Your GPA</span>
+        <span class="result-value" id="calculated-gpa">0.00</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">Percentage (Approx)</span>
+        <span class="result-value" id="gpa-percentage">0%</span>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="gpa-actions">
+      <button onclick="calculateGPA()" class="calculate-btn">📊 Calculate GPA</button>
+      <button onclick="clearAllSubjects()" class="clear-btn">🗑️ Clear All</button>
+      <button onclick="saveGPAReport()" class="save-btn">💾 Save Report</button>
+    </div>
+
+    <!-- Saved Reports -->
+    <div id="saved-reports-section" class="saved-reports-section">
+      <h4>📁 Saved Reports</h4>
+      <ul id="saved-reports-list"></ul>
+    </div>
+
+  </div>
+</div>
+
+      <div class="tool-card" id="notes">
+        <h2>📝 Notes</h2>
+        <p>Save your quick notes while studying.</p>
+        <div class="card-content">
+          <textarea id="note-input" placeholder="Write your note..."></textarea>
+          <button onclick="saveNote()">Save Note</button>
+          <ul id="notes-list"></ul>
+        </div>
+      </div>
+
+        <div class="tool-card" id="timer">
+        <h2>⏱ Study/Break Timer</h2>
+        <p>Stay productive with a custom timer.</p>
+        <div class="card-content">
+          <div class="timer-controls">
+            <button onclick="decreaseTime()">-</button>
+            <input type="number" id="time-input" placeholder="Enter time in minutes..." value="25" min="1" max="60" onchange="setTimeFromInput()">
+            <button onclick="increaseTime()">+</button>
+          </div>
+          <h2 id="timer-display">25:00</h2>
+          <div class="timer-controls1">
+          <button onclick="startTimer()">Start</button>
+          <button onclick="pauseTimer()">Pause</button>
+          <button onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+  <div class="tool-card" id="calendar">
+    <h2>📅 Calendar</h2>
+    <p>Mark dates, add tasks, get reminders. Today's date shines!</p>
+    <div class="card-content">
+      <div id="calendar-header">
+        <button onclick="prevMonth()">‹</button>
+        <h3 id="calendar-month-year"></h3>
+        <button onclick="nextMonth()">›</button>
+      </div>
+      <div id="calendar-grid"></div>
+      <div id="task-section">
+        <h4>Tasks for <span id="selected-date"></span></h4>
+        <input type="text" id="task-input" placeholder="Add a task...">
+        <button onclick="addTask()">Add Task</button>
+        <ul id="task-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-card" id="calculator">
+  <h2>🧮 Calculator</h2>
+  <p>Quick calc for study math!</p>
+  <div class="card-content">
+    <input type="text" id="calc-display" readonly>
+    <div id="calc-buttons">
+      <button onclick="appendToDisplay('9')">9</button>
+      <button onclick="appendToDisplay('8')">8</button>
+      <button onclick="appendToDisplay('7')">7</button>
+      <button onclick="appendToDisplay('6')">6</button>
+      <button onclick="appendToDisplay('5')">5</button>
+      <button onclick="appendToDisplay('4')">4</button>
+      <button onclick="appendToDisplay('3')">3</button>
+      <button onclick="appendToDisplay('2')">2</button>
+      <button onclick="appendToDisplay('1')">1</button>
+      <button onclick="appendToDisplay('0')">0</button>
+      <button onclick="appendToDisplay('-')">-</button>
+      <button onclick="appendToDisplay('*')">*</button>
+      <button onclick="appendToDisplay('/')">/</button>
+      <button onclick="appendToDisplay('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="appendToDisplay('+')">+</button>
+      <button onclick="clearDisplay()">C</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="tool-card" id="ai-chat">
+  <h2>🤖 AI Study Assistant</h2>
+  <p>Get instant help with your studies, homework, and questions!</p>
+  <div class="card-content">
+    <div id="api-status" class="api-status">
+      <span class="status-indicator"></span>
+      <span class="status-text">AI Ready</span>
+    </div>
+    
+    <!-- Quick Suggestion Chips -->
+    <div class="suggestion-chips">
+      <span class="chip" onclick="askSuggestion('Explain photosynthesis simply')">🌱 Photosynthesis</span>
+      <span class="chip" onclick="askSuggestion('What is the Pythagorean theorem?')">📐 Pythagorean theorem</span>
+      <span class="chip" onclick="askSuggestion('Give me study tips')">📚 Study tips</span>
+      <span class="chip" onclick="askSuggestion('Explain World War 2 briefly')">🌍 World War 2</span>
+      <span class="chip" onclick="askSuggestion('Help me with essay writing')">✍️ Essay help</span>
+    </div>
+    
+    <div id="chat-window">
+      <div id="chat-messages">
+        <div class="message ai">
+          <div class="message-content">
+            👋 Hi! I'm your AI study assistant. Ask me anything about academics, homework, or just chat! Click a topic above to get started.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="chat-input-section">
+      <input type="text" id="chat-input" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()" class="send-btn">
+        <span>Send</span>
+        <span class="send-icon">➤</span>
+      </button>
+    </div>
+    <button onclick="clearChat()" class="clear-chat-btn">🗑️ Clear Chat</button>
+  </div>
+</div>
+
+
+    </section>
+  </main>
+  <footer>
+    <p>Made with ❤️ for students | Student Helper Toolkit</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="script.js"></script>
+ 
+    <script>
+// Simple dark mode test
+document.getElementById("dark-mode-toggle").addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+    if (document.body.classList.contains("dark-mode")) {
+        this.textContent = "☀️ Light Mode";
+        localStorage.setItem("darkMode", "enabled");
+    } else {
+        this.textContent = "🌙 Dark Mode";
+        localStorage.setItem("darkMode", "disabled");
+    }
+});
+
+// Check on load
+if (localStorage.getItem("darkMode") === "enabled") {
+    document.body.classList.add("dark-mode");
+    document.getElementById("dark-mode-toggle").textContent = "☀️ Light Mode";
+}
+
+  </script>
+</body>
+</html>
